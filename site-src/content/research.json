@@ -4,18 +4,18 @@
   "areas": [
     {
       "title": "Healthy aging and functional ability",
-      "question": "How can we measure intrinsic capacity across populations, characterize its trajectories, and determine whether changes in capacity predict meaningful clinical outcomes?",
+      "question": "How can we measure intrinsic capacity, characterize its trajectories and identify opportunities to prevent functional decline and disability?",
       "keywords": "Intrinsic capacity, frailty, functional decline, disability"
     },
     {
       "title": "Muscle health and physical function",
-      "question": "What drives differences in muscle strength, mobility and physical performance, and which factors may help preserve function in later life?",
+      "question": "What determines age-related changes in muscle strength and physical performance, and how can these trajectories be modified?",
       "keywords": "Sarcopenia, muscle strength, physical performance, mobility"
     },
     {
-      "title": "Biological aging and geroscience",
-      "question": "How do molecular signatures of aging relate to intrinsic capacity and functional decline, and what can multi-omics reveal about these relationships?",
-      "keywords": "Biological aging, biomarkers, multi-omics, intrinsic capacity"
+      "title": "Translational geroscience",
+      "question": "How do the biological processes underlying aging shape functional trajectories, and how can molecular signatures inform strategies to preserve function?",
+      "keywords": "Biological aging, biomarkers, aging mechanisms"
     }
   ]
 }
