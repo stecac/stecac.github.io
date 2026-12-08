@@ -1,0 +1,59 @@
+name: Academic website
+on:
+  push:
+    branches: [main, redesign-2027]
+    paths: ['site-src/**', 'scripts/**', 'requirements.txt', '.pages.yml', '.github/workflows/academic-site.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '27 9 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: academic-site-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: site-src/publications-cache.json
+          key: openalex-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: openalex-
+      - name: Refresh OpenAlex (preserve cache on failure)
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/sync_openalex.py || echo '::warning::OpenAlex refresh failed; previous cache retained.'
+      - uses: actions/cache/save@v4
+        with:
+          path: site-src/publications-cache.json
+          key: openalex-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: python scripts/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academic-site-preview
+          path: dist/
+          include-hidden-files: true
+      - if: github.ref == 'refs/heads/main' && vars.ENABLE_ACADEMIC_SITE_DEPLOY == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_ACADEMIC_SITE_DEPLOY == 'true'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
