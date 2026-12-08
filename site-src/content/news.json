@@ -2,31 +2,45 @@
   "heading": "Recent updates",
   "items": [
     {
-      "title": "University of Central Florida",
-      "date": "2026-11-09",
-      "description": "Invited talk on the path into geriatric medicine for the Medi-Futures Virtual Shadowing Program.",
-      "featured": false,
-      "url": "",
-      "thumbnail": "",
-      "thumbnail_alt": ""
-    },
-    {
       "title": "Research presented at GSA 2026",
-      "date": "2026-11-05",
-      "description": "Oral presentations on intrinsic capacity and mortality, and on cysteine-cystine redox balance and functional decline.",
-      "featured": false,
-      "url": "",
-      "thumbnail": "",
-      "thumbnail_alt": ""
+      "date": "2026-11-18",
+      "description": "Two oral presentations at the Gerontological Society of America Annual Scientific Meeting explored intrinsic capacity and mortality, and the association between cysteine-cystine redox balance and functional decline.",
+      "featured": true,
+      "url": "https://aging.ufl.edu/2026/11/18/8-scholars-represent-uf-as-presenters-at-gsa-2026/"
     },
     {
-      "title": "Invited seminar at UF CTSI",
-      "date": "2026-10-23",
-      "description": "From Modifiable Risk Factors to Intrinsic Capacity: Measuring What Matters in Healthy Aging.",
+      "title": "New review on therapeutic targets in sarcopenia",
+      "date": "2026-11-11",
+      "description": "A new review in Expert Opinion on Therapeutic Targets examines the biological mechanisms underlying sarcopenia and emerging therapeutic strategies from a geroscience perspective.",
       "featured": false,
-      "url": "",
-      "thumbnail": "",
-      "thumbnail_alt": ""
+      "url": "https://www.tandfonline.com/doi/full/10.1080/14728222.2026.2761684"
+    },
+    {
+      "title": "Institute on Aging Travel Award",
+      "date": "2026-12-07",
+      "description": "Awarded a University of Florida Institute on Aging travel grant to present original research at the 2026 Gerontological Society of America Annual Scientific Meeting.",
+      "featured": false,
+      "url": "https://aging.ufl.edu/2026/09/01/ioa-awards-five-2026-gsa-travel-awards/"
+    },
+    {
+      "title": "Recognition for editorial contributions",
+      "date": "2026-05-28",
+      "description": "Recognized by Springer Nature for editorial contributions to BMC Geriatrics for the second consecutive year.",
+      "featured": false,
+      "url": "https://aging.ufl.edu/2026/05/28/springer-nature-recognizes-stefano-cacciatore-for-editorial-contributions/"
+    },
+    {
+      "title": "Padua Days on Muscle and Mobility Medicine",
+      "date": "2026-03-18",
+      "description": "Presented research on the interplay between sensory function, mobility and cognition within the intrinsic capacity framework, alongside colleagues from the University of Florida Institute on Aging.",
+      "featured": false,
+      "url": "https://aging.ufl.edu/2026/03/18/representing-the-ioa-at-2026-padua-days-on-muscle-and-mobility-medicine/"
+    },
+    {
+      "title": "Joining the University of Florida",
+      "date": "2026-01-05",
+      "featured": false,
+      "url": "https://aging.ufl.edu/2026/01/05/welcoming-dr-stefano-cacciatore-to-the-institute-on-aging/"
     }
   ]
 }
