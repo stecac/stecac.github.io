@@ -6,56 +6,44 @@
     {
       "event": "Gerontological Society of America",
       "date": "2026-11-05",
-      "location": "National Harbor, MD",
-      "role": "Oral presentations and session chair",
-      "photo": "",
-      "photo_alt": "",
-      "url": ""
+      "location": "National Harbor, MD, USA",
+      "role": "Intrinsic Capacity and Mortality: A Network Analysis from the ilSIRENTE Study",
+      "photo": "/assets/IMG_5993-1493x1120.jpg"
     },
     {
-      "event": "Clinical and Translational Science Institute",
-      "date": "2026-10-23",
-      "location": "University of Florida",
-      "role": "Invited seminar",
-      "photo": "",
-      "photo_alt": "",
-      "url": ""
+      "event": "Gerontological Society of America",
+      "date": "2026-11-04",
+      "location": "National Harbor, MD, USA",
+      "role": "Cysteine-Cystine Redox Balance and Functional Decline in Older Adults",
+      "photo": "/assets/10BACCD6-473B-4F01-AA93-311A1C00A377.jpg"
     },
     {
       "event": "Florida Geriatrics Society",
       "date": "2026-06-13",
-      "location": "Clearwater, FL",
-      "role": "Invited lecture",
-      "photo": "",
-      "photo_alt": "",
-      "url": ""
+      "location": "Clearwater, FL, USA",
+      "role": "Frailty and Intrinsic Capacity: From Theory to Practice",
+      "photo": "/assets/IMG_0861.JPG"
     },
     {
       "event": "Padua Days on Muscle and Mobility Medicine",
       "date": "2026-03-03",
       "location": "Padua, Italy",
-      "role": "Oral presentation",
-      "photo": "",
-      "photo_alt": "",
-      "url": ""
+      "role": "Interplay of Sensory Function, Mobility and Cognition Within the Intrinsic Capacity Framework",
+      "photo": "/assets/padua-days-ioa.jpg"
+    },
+    {
+      "event": "Society on Sarcopenia, Cachexia and Wasting Disorders (SCWD)",
+      "date": "2025-12-12",
+      "location": "Rome, Italy",
+      "role": "Cardiovascular Health and Walking Difficulty: Findings from the Lookup 8+ Study",
+      "photo": "/assets/c2021337-c454-4b18-ab91-8dfa391d8bbc.jpg"
     },
     {
       "event": "Healthy Aging Week",
       "date": "2025-11-14",
       "location": "Alba, Italy",
-      "role": "Oral presentation",
-      "photo": "",
-      "photo_alt": "",
-      "url": ""
-    },
-    {
-      "event": "Klinik Barmelweid",
-      "date": "2025-01-28",
-      "location": "Erlinsbach, Switzerland",
-      "role": "Invited lecture",
-      "photo": "",
-      "photo_alt": "",
-      "url": ""
+      "role": "Ferrero Foundation Award - Cardiovascular Health and Walking Difficulty",
+      "photo": "/assets/IMG_0047.JPG"
     }
   ]
 }
