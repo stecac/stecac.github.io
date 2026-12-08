@@ -1,0 +1,32 @@
+{
+  "heading": "Recent updates",
+  "items": [
+    {
+      "title": "University of Central Florida",
+      "date": "2026-11-09",
+      "description": "Invited talk on the path into geriatric medicine for the Medi-Futures Virtual Shadowing Program.",
+      "featured": false,
+      "url": "",
+      "thumbnail": "",
+      "thumbnail_alt": ""
+    },
+    {
+      "title": "Research presented at GSA 2026",
+      "date": "2026-11-05",
+      "description": "Oral presentations on intrinsic capacity and mortality, and on cysteine-cystine redox balance and functional decline.",
+      "featured": false,
+      "url": "",
+      "thumbnail": "",
+      "thumbnail_alt": ""
+    },
+    {
+      "title": "Invited seminar at UF CTSI",
+      "date": "2026-10-23",
+      "description": "From Modifiable Risk Factors to Intrinsic Capacity: Measuring What Matters in Healthy Aging.",
+      "featured": false,
+      "url": "",
+      "thumbnail": "",
+      "thumbnail_alt": ""
+    }
+  ]
+}

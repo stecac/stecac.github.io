@@ -1,0 +1,351 @@
+media:
+  input: site-src/assets
+  output: /assets
+content:
+- name: hero
+  label: Hero
+  type: file
+  path: site-src/content/hero.json
+  fields:
+  - name: first_line
+    label: First line
+    type: string
+  - name: second_line
+    label: Second line
+    type: string
+  - name: role
+    label: Role
+    type: string
+  - name: affiliation
+    label: Affiliation
+    type: string
+    list: true
+  - name: lead
+    label: Lead
+    type: text
+  - name: portrait
+    label: Portrait
+    type: image
+  - name: portrait_alt
+    label: Portrait alt
+    type: string
+  - name: institutional_label
+    label: Institutional label
+    type: string
+  - name: institutional_url
+    label: Institutional url
+    type: string
+- name: about
+  label: About
+  type: file
+  path: site-src/content/about.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: paragraphs
+    label: Paragraphs
+    type: text
+    list: true
+- name: research
+  label: Research
+  type: file
+  path: site-src/content/research.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: intro
+    label: Intro
+    type: text
+  - name: areas
+    label: Areas
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: question
+      label: Question
+      type: text
+    - name: keywords
+      label: Keywords
+      type: string
+    list: true
+- name: featured
+  label: Selected publications
+  type: file
+  path: site-src/content/featured.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: latest_heading
+    label: Latest heading
+    type: string
+  - name: bibliography_label
+    label: Bibliography label
+    type: string
+  - name: profiles
+    label: Profiles
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: url
+      label: Url
+      type: string
+    list: true
+  - name: papers
+    label: Papers
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: journal
+      label: Journal / repository
+      type: string
+    - name: year
+      label: Year
+      type: string
+    - name: type
+      label: Publication type (e.g. Preprint)
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: url
+      label: Article or preprint URL
+      type: string
+    - name: full_text
+      label: Full text URL (optional)
+      type: string
+    - name: code
+      label: Code / GitHub URL (optional)
+      type: string
+    - name: materials
+      label: Materials URL (optional)
+      type: string
+    list:
+      max: 3
+  - name: exclude_ids
+    label: Exclude OpenAlex work IDs / DOI
+    type: string
+    list: true
+- name: recognition
+  label: Recognition
+  type: file
+  path: site-src/content/recognition.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: items
+    label: Items
+    type: object
+    fields:
+    - name: year
+      label: Year
+      type: string
+    - name: title
+      label: Title
+      type: string
+    - name: organization
+      label: Organization
+      type: string
+    - name: description
+      label: Description
+      type: string
+    list: true
+- name: speaking
+  label: On stage
+  type: file
+  path: site-src/content/speaking.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: subtitle
+    label: Subtitle
+    type: string
+  - name: list_label
+    label: List label
+    type: string
+  - name: events
+    label: Events
+    type: object
+    fields:
+    - name: event
+      label: Event
+      type: string
+    - name: date
+      label: Date
+      type: date
+    - name: location
+      label: Location
+      type: string
+    - name: role
+      label: Role
+      type: string
+    - name: photo
+      label: Photo (optional)
+      type: image
+    - name: photo_alt
+      label: Photo alt
+      type: string
+    - name: url
+      label: Event link (optional)
+      type: string
+    list: true
+- name: resources
+  label: Speaker resources & CV
+  type: file
+  path: site-src/content/resources.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: bio
+    label: Short biography
+    type: text
+  - name: cv
+    label: CV PDF
+    type: file
+  - name: copy_label
+    label: Copy label
+    type: string
+  - name: headshot_label
+    label: Headshot label
+    type: string
+  - name: cv_label
+    label: Cv label
+    type: string
+- name: news
+  label: Recent updates
+  type: file
+  path: site-src/content/news.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: items
+    label: Items
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: date
+      label: Date
+      type: date
+    - name: description
+      label: Description
+      type: text
+    - name: featured
+      label: Featured (three most recent selected)
+      type: boolean
+    - name: url
+      label: External link (optional)
+      type: string
+    - name: thumbnail
+      label: Thumbnail (optional)
+      type: image
+    - name: thumbnail_alt
+      label: Thumbnail alt
+      type: string
+    list: true
+- name: collaborate
+  label: Collaborate
+  type: file
+  path: site-src/content/collaborate.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: intro
+    label: Intro
+    type: text
+  - name: email
+    label: Contact email address
+    type: string
+  - name: email_label
+    label: Contact button label
+    type: string
+  - name: linkedin
+    label: Linkedin
+    type: string
+  - name: github
+    label: GitHub profile (optional)
+    type: string
+  - name: topics
+    label: Topics
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: description
+      label: Description
+      type: text
+    list: true
+- name: settings
+  label: Site settings & SEO
+  type: file
+  path: site-src/content/settings.json
+  fields:
+  - name: brand
+    label: Brand
+    type: string
+  - name: name
+    label: Name
+    type: string
+  - name: logo
+    label: Logo
+    type: file
+  - name: copyright
+    label: Copyright
+    type: string
+  - name: navigation
+    label: Navigation
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: target
+      label: Target
+      type: string
+    list: true
+  - name: cv_label
+    label: Cv label
+    type: string
+  - name: site_url
+    label: Site url
+    type: string
+  - name: seo_title
+    label: Seo title
+    type: string
+  - name: seo_description
+    label: Seo description
+    type: text
+  - name: og_image
+    label: Og image
+    type: image
+  - name: institution
+    label: Institution
+    type: string
+  - name: job_title
+    label: Job title
+    type: string
+  - name: keywords
+    label: Keywords
+    type: string
+    list: true
+  - name: analytics_token
+    label: Cloudflare Web Analytics site token (optional)
+    type: string
+  - name: search_console_verification
+    label: Google Search Console verification (optional)
+    type: string

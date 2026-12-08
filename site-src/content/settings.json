@@ -1,0 +1,41 @@
+{
+  "brand": "Stefano Cacciatore",
+  "name": "Stefano Cacciatore, MD",
+  "logo": "/assets/logo.svg",
+  "copyright": "© 2027 Stefano Cacciatore",
+  "navigation": [
+    {
+      "label": "Research",
+      "target": "#research"
+    },
+    {
+      "label": "Publications",
+      "target": "#publications"
+    },
+    {
+      "label": "Speaking",
+      "target": "#speaking"
+    },
+    {
+      "label": "Collaborate",
+      "target": "#collaborate"
+    }
+  ],
+  "cv_label": "CV",
+  "site_url": "https://stefanocacciatore.org/",
+  "seo_title": "Stefano Cacciatore, MD | Functional Aging & Geroscience",
+  "seo_description": "Geriatrician and epidemiologist at the University of Florida. Research on functional aging, intrinsic capacity, frailty, muscle health and geroscience.",
+  "og_image": "/assets/og-preview.jpg",
+  "institution": "University of Florida",
+  "job_title": "Postdoctoral Associate",
+  "keywords": [
+    "Functional aging",
+    "Intrinsic capacity",
+    "Frailty",
+    "Sarcopenia",
+    "Geroscience",
+    "Clinical epidemiology"
+  ],
+  "analytics_token": "",
+  "search_console_verification": ""
+}

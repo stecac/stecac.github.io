@@ -1,0 +1,61 @@
+{
+  "heading": "On stage",
+  "subtitle": "Selected lectures and scientific meetings",
+  "list_label": "Speaking engagements",
+  "events": [
+    {
+      "event": "Gerontological Society of America",
+      "date": "2026-11-05",
+      "location": "National Harbor, MD",
+      "role": "Oral presentations and session chair",
+      "photo": "",
+      "photo_alt": "",
+      "url": ""
+    },
+    {
+      "event": "Clinical and Translational Science Institute",
+      "date": "2026-10-23",
+      "location": "University of Florida",
+      "role": "Invited seminar",
+      "photo": "",
+      "photo_alt": "",
+      "url": ""
+    },
+    {
+      "event": "Florida Geriatrics Society",
+      "date": "2026-06-13",
+      "location": "Clearwater, FL",
+      "role": "Invited lecture",
+      "photo": "",
+      "photo_alt": "",
+      "url": ""
+    },
+    {
+      "event": "Padua Days on Muscle and Mobility Medicine",
+      "date": "2026-03-03",
+      "location": "Padua, Italy",
+      "role": "Oral presentation",
+      "photo": "",
+      "photo_alt": "",
+      "url": ""
+    },
+    {
+      "event": "Healthy Aging Week",
+      "date": "2025-11-14",
+      "location": "Alba, Italy",
+      "role": "Oral presentation",
+      "photo": "",
+      "photo_alt": "",
+      "url": ""
+    },
+    {
+      "event": "Klinik Barmelweid",
+      "date": "2025-01-28",
+      "location": "Erlinsbach, Switzerland",
+      "role": "Invited lecture",
+      "photo": "",
+      "photo_alt": "",
+      "url": ""
+    }
+  ]
+}
