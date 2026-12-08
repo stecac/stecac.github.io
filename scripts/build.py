@@ -53,3 +53,48 @@ env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,s
 html=env.get_template('template.html').render(**D,structured=structured,feed=feed,works=works,latest=works[:5],ordered_news=ordered_news,events=events,photos=photos,portrait_url='assets/portrait.webp')
 (OUT/'index.html').write_text(html,encoding='utf-8');(OUT/'.nojekyll').touch();(OUT/'CNAME').write_text(urlparse(settings['site_url']).hostname+'\n');(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+urljoin(settings['site_url'],'sitemap.xml')+'\n');(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+settings['site_url']+'</loc></url></urlset>')
 print(f'Built {OUT}: {len(works)} bibliography records, {len(news)} news, {len(events)} engagements, {len(photos)} photos')
+
+
+# Legacy URL redirects
+from html import escape
+
+redirects = {
+    "curriculum": "#about",
+    "publications": "#publications",
+    "news": "#updates",
+    "news/pierugo-carbonin-award-2025": "#recognition",
+    "news/zegna-founders-scholarship-2025": "#recognition",
+    "news/ferrero-healthy-aging-week-2025": "#recognition",
+    "news/intrinsic-capacity-frailty-editorial": "#publications",
+    "news/gsa-abstract-selection-2026": "#speaking",
+    "news/padua-days-2026": "#speaking",
+    "news/florida-geriatrics-society-2026": "#speaking",
+}
+
+# Add an anchor to the recognition section
+page = OUT / "index.html"
+html = page.read_text(encoding="utf-8")
+html = html.replace(
+    '<section class="section recognition">',
+    '<section class="section recognition" id="recognition">',
+    1
+)
+page.write_text(html, encoding="utf-8")
+
+# Generate redirect pages
+for old_path, anchor in redirects.items():
+    target = escape(urljoin(settings["site_url"], anchor), quote=True)
+    folder = OUT / old_path
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(
+        f'<!DOCTYPE html><html lang="en"><head>'
+        f'<meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0; url={target}">'
+        f'<title>Page moved</title></head>'
+        f'<body><p>This page has moved. '
+        f'<a href="{target}">Continue to the new website</a>.'
+        f'</p></body></html>',
+        encoding="utf-8"
+    )
+
+print(f"Generated {len(redirects)} legacy redirects")
