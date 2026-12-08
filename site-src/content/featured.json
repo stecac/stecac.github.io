@@ -26,34 +26,24 @@
       "journal": "GeroScience",
       "year": "2026",
       "type": "Original research",
-      "description": "Network structure of intrinsic capacity and its prognostic relevance.",
-      "url": "https://doi.org/10.1007/s11357-026-02370-0",
-      "full_text": "",
-      "code": "",
-      "materials": ""
+      "description": "Network analysis identifies locomotion as a central component of intrinsic capacity, linking sensory function, cognition and survival in advanced age.",
+      "url": "https://doi.org/10.1007/s11357-026-02370-0"
     },
     {
       "title": "Intrinsic capacity will not replace frailty and should not try",
       "journal": "Age and Ageing",
       "year": "2026",
       "type": "Editorial",
-      "description": "Why intrinsic capacity and frailty are complementary constructs.",
-      "url": "https://doi.org/10.1093/ageing/afag137",
-      "full_text": "",
-      "code": "",
-      "materials": ""
+      "description": "A conceptual perspective on integrating intrinsic capacity and frailty into a more comprehensive framework for healthy aging.",
+      "url": "https://doi.org/10.1093/ageing/afag137"
     },
     {
       "title": "Intrinsic Capacity-Frailty Phenotypes and Subclinical Inflammation in Community-dwelling Octogenarians",
       "journal": "Experimental Gerontology",
       "year": "2026",
       "type": "Original research",
-      "description": "Functional phenotypes and their relationship with subclinical inflammation.",
-      "url": "https://doi.org/10.1016/j.exger.2026.113026",
-      "full_text": "",
-      "code": "",
-      "materials": ""
+      "description": "Distinct intrinsic capacity-frailty phenotypes exhibit a gradient of systemic inflammation, with locomotion and vitality showing the strongest associations.",
+      "url": "https://doi.org/10.1016/j.exger.2026.113026"
     }
-  ],
-  "exclude_ids": []
+  ]
 }
