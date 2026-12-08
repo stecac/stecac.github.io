@@ -4,21 +4,21 @@
   "list_label": "Speaking engagements",
   "events": [
     {
-      "event": "Gerontological Society of America",
+      "event": "GSA 2026 Annual Scientific Meeting",
       "date": "2026-11-05",
       "location": "National Harbor, MD, USA",
       "role": "Intrinsic Capacity and Mortality: A Network Analysis from the ilSIRENTE Study",
       "photo": "/assets/IMG_5993-1493x1120.jpg"
     },
     {
-      "event": "Gerontological Society of America",
+      "event": "GSA 2026 Annual Scientific Meeting",
       "date": "2026-11-04",
       "location": "National Harbor, MD, USA",
       "role": "Cysteine-Cystine Redox Balance and Functional Decline in Older Adults",
       "photo": "/assets/10BACCD6-473B-4F01-AA93-311A1C00A377.jpg"
     },
     {
-      "event": "Florida Geriatrics Society",
+      "event": "2026 Florida Geriatrics Society Annual Meeting",
       "date": "2026-06-13",
       "location": "Clearwater, FL, USA",
       "role": "Frailty and Intrinsic Capacity: From Theory to Practice",
@@ -32,7 +32,7 @@
       "photo": "/assets/padua-days-ioa.jpg"
     },
     {
-      "event": "Society on Sarcopenia, Cachexia and Wasting Disorders (SCWD)",
+      "event": "18th International SCWD Conference",
       "date": "2025-12-12",
       "location": "Rome, Italy",
       "role": "Cardiovascular Health and Walking Difficulty: Findings from the Lookup 8+ Study",
@@ -44,6 +44,33 @@
       "location": "Alba, Italy",
       "role": "Ferrero Foundation Award - Cardiovascular Health and Walking Difficulty",
       "photo": "/assets/IMG_0047.JPG"
+    },
+    {
+      "event": "25th Anniversary of the Centre for Aging Medicine and Longevity (CEMI)",
+      "date": "2026-10-03",
+      "location": "Rome, Italy",
+      "role": "Pierugo Carbonin Award for Best Young Researcher",
+      "photo": "/assets/86F6EDE4-E19C-470D-A8FB-E18B31CA7BD0.jpg"
+    },
+    {
+      "event": "45th SIAPAV National Congress",
+      "date": "2024-11-21",
+      "location": "Rome, Italy",
+      "role": "Primordial Prevention and Longevity",
+      "photo": "/assets/f58a1dc3-2bd6-46eb-beb4-851e2a7c0eb0.jpg"
+    },
+    {
+      "event": "20th EuGMS Congress",
+      "date": "2024-09-19",
+      "location": "Valencia, Spain",
+      "role": "Intrinsic Capacity and Recent Falls: Findings from the ilSIRENTE Study",
+      "photo": "/assets/38200BC1-38D4-4223-9983-8BD64B527BF2.jpg"
+    },
+    {
+      "event": "68th National Congress of the Italian Society of Gerontology and Geriatrics",
+      "date": "2023-12-15",
+      "location": "Florence, Italy",
+      "role": "Mediterranean Diet Adherence and Probable Sarcopenia"
     }
   ]
 }
