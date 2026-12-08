@@ -1,18 +1,17 @@
 {
   "heading": "Collaborate",
-  "intro": "I welcome collaborations involving well-characterized human data, clinically meaningful outcomes and a shared interest in understanding how we age.",
+  "intro": "I am always happy to connect with people who share an interest in aging research, explore new ideas, develop collaborations or contribute to scientific and educational events.",
   "email": "s.cacciatore@ufl.edu",
+  "email_label": "Contact me",
   "linkedin": "https://www.linkedin.com/in/stecac/",
-  "github": "",
   "topics": [
     {
       "title": "Academic collaboration",
-      "description": "Longitudinal cohort studies, randomized trials and quantitative research on functional and biological aging, frailty and muscle health."
+      "description": "Research collaborations, methodological discussions and interdisciplinary projects in healthy aging, geriatric medicine and geroscience."
     },
     {
       "title": "Speaking",
-      "description": "Invited lectures, scientific conferences, academic seminars and educational initiatives in geriatric medicine and aging research."
+      "description": "Scientific conferences, invited talks, academic seminars, panel discussions and educational initiatives."
     }
-  ],
-  "email_label": "Contact me"
+  ]
 }
