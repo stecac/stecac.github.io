@@ -174,3 +174,10 @@ if media_items or lecture_items:
     html=html.replace('</body>','<script src="assets/media.js" defer></script></body>',1)
     page.write_text(html,encoding='utf-8')
     print(f'Added {len(media_items)} media entries and {len(lecture_items)} recorded lectures')
+
+# Aragona editorial archive
+shutil.copytree(
+    SRC / 'archive' / 'aragona-2023',
+    OUT / 'media' / 'aragona-2023',
+    dirs_exist_ok=True
+)
