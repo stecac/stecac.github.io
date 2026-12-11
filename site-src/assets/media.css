@@ -236,3 +236,27 @@
         max-height: 34px;
     }
 }
+
+.recorded-lectures .lecture-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(260px, 32%, 370px);
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #526773 transparent;
+    padding-bottom: 12px;
+}
+
+.lecture-grid > .lecture {
+    scroll-snap-align: start;
+}
+
+@media (max-width: 760px) {
+    .recorded-lectures .lecture-grid {
+        grid-auto-columns: min(86%, 370px);
+        gap: 18px;
+    }
+}
