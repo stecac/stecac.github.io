@@ -53,11 +53,35 @@
       "photo": "/assets/86F6EDE4-E19C-470D-A8FB-E18B31CA7BD0.jpg"
     },
     {
+      "event": "1st National Congress of Young Geriatricians (SIGG)",
+      "date": "2025-05-27",
+      "location": "Naples, Italy",
+      "role": "Physical Exercise and Healthy Aging: From Guidelines to Public Health",
+      "photo": "/assets/08754ead-20f5-45a4-add5-472c093b81a1.jpg",
+      "photo_alt": "Invited lecture on physical exercise and healthy aging at the First Young SIGG Congress"
+    },
+    {
+      "event": "Joint SIGG-SIGOT-AGE Regional Congress",
+      "date": "2025-04-11",
+      "location": "Rome, Italy",
+      "role": "Supportive Therapies for Anemia, Sarcopenia and Cognitive Decline: Essential or Complementary?",
+      "photo": "/assets/IMG_5938.jpeg",
+      "photo_alt": "Invited lecture on supportive therapies at the joint SIGG-SIGOT-AGE Regional Congress"
+    },
+    {
       "event": "45th SIAPAV National Congress",
       "date": "2024-11-21",
       "location": "Rome, Italy",
       "role": "Primordial Prevention and Longevity",
       "photo": "/assets/f58a1dc3-2bd6-46eb-beb4-851e2a7c0eb0.jpg"
+    },
+    {
+      "event": "Regional SIGG Congress, Lazio Chapter",
+      "date": "2024-05-11",
+      "location": "Rome, Italy",
+      "role": "Physical Performance and Survival; Body Composition and Cardiovascular Health",
+      "photo": "/assets/af5a93b8-c047-4976-b775-af263c84e7c6.jpg",
+      "photo_alt": "Oral research presentations at the SIGG Lazio Regional Congress"
     },
     {
       "event": "20th EuGMS Congress",
@@ -71,6 +95,14 @@
       "date": "2023-12-15",
       "location": "Florence, Italy",
       "role": "Mediterranean Diet Adherence and Probable Sarcopenia"
+    },
+    {
+      "event": "68th National Congress of the Italian Society of Gerontology and Geriatrics",
+      "date": "2023-12-16",
+      "location": "Florence, Italy",
+      "role": "Session Chair: YES Symposium on Valvular Heart Disease in Geriatrics",
+      "photo": "/assets/IMG_9434.jpeg",
+      "photo_alt": "Chairing the Young Epidemiologists Symposium at the 68th SIGG National Congress"
     }
   ]
 }
