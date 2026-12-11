@@ -4,9 +4,13 @@
     {
       "title": "Artificial Intelligence in Geriatric Medicine",
       "event": "SIGG / SIIAM scientific webinar",
+      "year": "2025",
+      "location": "Online",
       "language": "Italian",
+      "description": "A joint webinar organized by the Italian Society of Gerontology and Geriatrics (SIGG) and the Italian Society of Artificial Intelligence in Medicine (SIIAM), exploring the clinical applications, challenges and readiness of artificial intelligence in geriatric medicine.",
       "youtube_url": "https://youtu.be/DM-srodczTQ?t=2857",
       "start_time": "2857",
+      "thumbnail": "/assets/Screenshot 2026-12-11 at 12.06.00 AM.png",
       "featured": true
     },
     {
@@ -14,6 +18,8 @@
       "event": "Healthy Aging Week · Ferrero Foundation",
       "year": "2025",
       "location": "Alba, Italy",
+      "language": "Italian",
+      "description": "A scientific presentation at Healthy Aging Week, organized by the Ferrero Foundation, exploring the relationship between cardiovascular health, mobility and physical function in middle-to-older adults.",
       "youtube_url": "https://www.youtube.com/watch?v=3D6YKlWfpag",
       "featured": true
     }
