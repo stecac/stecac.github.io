@@ -6,24 +6,24 @@
       "title": "Physical performance and longevity",
       "year": "2024",
       "kind": "Media coverage",
+      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/La_Repubblica_Logo.svg",
       "url": "https://www.repubblica.it/salute/2024/06/03/news/prestanza_fisica_longevita_sopravvivenza-423137664/",
-      "featured": true,
-      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/La_Repubblica_Logo.svg"
+      "featured": true
     },
     {
-      "publication": "Medscape / MDedge",
+      "publication": "Medscape",
       "title": "Three keys to longevity in older adults?",
       "year": "2024",
       "kind": "Media coverage",
-      "url": "https://www.mdedge.com/content/three-keys-longevity-older-adults",
-      "featured": true,
-      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Medscape_Logo.svg"
+      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Medscape_Logo.svg",
+      "url": "https://www.medscape.com/viewarticle/three-keys-longevity-older-adults-2024a10009l6?src=rss",
+      "featured": true
     },
     {
       "publication": "Secondo Tempo",
       "title": "The Zegna Founder’s Scholarship",
-      "year": "",
-      "kind": "Institutional news",
+      "kind": "Recognition",
+      "logo_url": "https://static.unicatt.it/resources/common/assets/images/logo-secondotempo-white.svg",
       "url": "https://secondotempo.cattolicanews.it/news-universita-cattolica-e-fondazione-zegna-insieme-per-il-talento",
       "featured": true
     },
@@ -32,15 +32,16 @@
       "title": "Measuring intrinsic capacity in clinical practice",
       "year": "2025",
       "kind": "Authored contribution",
+      "logo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7OWbGciwbcJPhQEMsgP0XmapPwnE9mkq9Bw9FijX6pA&s=10",
       "url": "https://medicoepaziente.it/2025/invecchiamento-come-valutare-la-capacita-intrinsenca-come/",
       "featured": true
     },
     {
-      "publication": "Policlinico Gemelli",
+      "publication": "Secondo Tempo",
       "title": "Mediterranean diet research receives Best Paper Award",
-      "year": "",
       "kind": "Recognition",
-      "url": "https://www.policlinicogemelli.it/news-eventi/dieta-mediterranea-a-stefano-cacciatore-il-nutrients-best-paper-award/",
+      "logo_url": "https://static.unicatt.it/resources/common/assets/images/logo-secondotempo-white.svg",
+      "url": "https://secondotempo.cattolicanews.it/news-dieta-mediterranea-a-stefano-cacciatore-il-nutrients-best-paper-award",
       "featured": true
     },
     {
@@ -49,30 +50,34 @@
       "year": "2023",
       "kind": "Personal profile",
       "url": "https://www.linkedin.com/posts/unoccasione-per-scambiare-idee-e-conoscersi-share-7123756505262080001-KnEq/",
-      "featured": true,
-      "link_label": "View original article"
+      "link_label": "View original article",
+      "pdf": "/assets/Newsboy Megaphone Aragona Wordmark.png",
+      "featured": true
     },
     {
       "publication": "Happiest Health",
       "title": "Targeting senescent cells in heart failure",
       "year": "2025",
       "kind": "Media coverage",
+      "logo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1kX3G2D9bp4ZfA8_URAxsTD65xj2HhRtqvkYWL_xg2w&s=10",
       "url": "https://www.happiesthealth.com/articles/future-of-health/why-scientists-are-hunting-zombie-cells-to-prevent-heart-failure",
       "featured": false
     },
     {
       "publication": "Happiest Health",
       "title": "Gut health and aging",
-      "year": "",
+      "year": "2024",
       "kind": "Media coverage",
+      "logo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1kX3G2D9bp4ZfA8_URAxsTD65xj2HhRtqvkYWL_xg2w&s=10",
       "url": "https://www.happiesthealth.com/articles/gut-microbiome/magazine-august-2024-gut-health-in-elderly",
       "featured": false
     },
     {
       "publication": "Physician’s Weekly",
       "title": "Anthropometric indicators of diabetes risk",
-      "year": "",
+      "year": "2024",
       "kind": "Media coverage",
+      "logo_url": "https://cdn.physiciansweekly.com/wp-content/uploads/2025/02/PW-generic-logo-COPY.png",
       "url": "https://www.physiciansweekly.com/post/evaluating-wcr-as-a-risk-indicator-for-diabetes-mellitus",
       "featured": false
     },
@@ -81,6 +86,7 @@
       "title": "Springer Nature editorial distinction awards",
       "year": "2026",
       "kind": "Recognition",
+      "logo_url": "https://scienmag.com/wp-content/uploads/2025/04/scienmag_logo_2025_v9_v3.png",
       "url": "https://scienmag.com/geriatrics-editors-honoured-in-springer-nature-distinction-awards-for-2026/",
       "featured": false
     }
