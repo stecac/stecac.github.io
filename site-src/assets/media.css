@@ -1,0 +1,26 @@
+/* Media and recorded talks, using the site's Oxford Noir design tokens. */
+.recorded-lectures{margin-top:36px;border-top:1px solid var(--line);padding-top:26px}
+.recorded-lectures>h3{font-size:29px;margin-bottom:22px}
+.lecture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.lecture{min-width:0}.lecture-player{aspect-ratio:16/9;background:var(--navy);overflow:hidden;border:1px solid var(--line);border-radius:3px}
+.lecture-play{width:100%;height:100%;position:relative;display:block;background:var(--navy);color:var(--white)}
+.lecture-play img{display:block;width:100%;height:100%;object-fit:cover}
+.play-symbol{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--ice);border-radius:50%;background:#080b10df;font-size:23px;padding-left:3px}
+.lecture-play:hover .play-symbol{background:var(--petrol)}
+.lecture-player iframe{display:block;border:0;width:100%;height:100%}
+.lecture h4{font:500 clamp(23px,2.2vw,30px)/1.12 var(--display);letter-spacing:-.02em;margin:7px 0 8px}
+.lecture .media-meta{margin-top:14px}.lecture-description,.media-description{color:var(--muted);font-size:14px;margin:8px 0}
+.lecture .link{margin-top:8px}.lecture-details{font-size:13px;color:var(--muted)}
+.media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}
+.media-entry{min-width:0;border-top:1px solid var(--line);padding:23px 0 25px;display:flex;flex-direction:column;align-items:flex-start}
+.media-entry[hidden],.media-toggle[hidden]{display:none!important}
+.media-brand{min-height:52px;display:flex;align-items:center;max-width:100%;margin-bottom:11px}
+.media-logo{display:block;max-width:min(190px,100%);max-height:42px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.9}
+.media-logo-fallback{display:none}.media-logo[hidden]{display:none!important}.media-logo[hidden]+.media-logo-fallback{display:block}
+.media-wordmark{font:500 25px/1.15 var(--display);letter-spacing:-.025em;color:var(--white)}
+.media-meta{color:var(--ice);font-size:12px;line-height:1.5}
+.media-entry h3{font-size:clamp(22px,1.9vw,28px);line-height:1.17;margin:8px 0 12px}
+.media-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:auto}.media-links .link{font-size:13px}
+.media-toggle{margin-top:15px;background:none;border:0;border-bottom:1px solid #6c8892;color:var(--ice);padding:0 0 3px}
+@media(max-width:900px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}}
+@media(max-width:760px){.lecture-grid{grid-template-columns:1fr;gap:24px}.recorded-lectures{margin-top:26px}.media-grid{grid-template-columns:1fr}.media-entry{padding:18px 0}.media-brand{min-height:42px}.media-logo{max-height:34px}}

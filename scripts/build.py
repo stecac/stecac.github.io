@@ -98,3 +98,79 @@ for old_path, anchor in redirects.items():
     )
 
 print(f"Generated {len(redirects)} legacy redirects")
+
+# Media coverage and recorded lectures (independent of the core template).
+from urllib.parse import parse_qs
+
+def optional_asset(value):
+    if not value:
+        return ''
+    try:
+        return asset(value)
+    except ValueError as exc:
+        print(f'Optional media skipped: {exc}')
+        return ''
+
+def external_url(value):
+    value = safe_url(value)
+    return value if value.startswith(('https://','http://')) else ''
+
+def youtube_id_and_start(value, override):
+    parsed = urlparse(value)
+    if parsed.scheme not in ('http','https'):
+        return None
+    q = parse_qs(parsed.query)
+    if parsed.hostname == 'youtu.be':
+        vid = parsed.path.strip('/')
+    elif parsed.hostname in ('youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'):
+        if parsed.path == '/watch':
+            vid = q.get('v',[''])[0]
+        elif parsed.path.startswith(('/embed/','/shorts/','/live/')):
+            vid = parsed.path.rstrip('/').rsplit('/',1)[-1]
+        else:
+            return None
+    else:
+        return None
+    if not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid):
+        return None
+    raw = str(override if override not in (None,'') else q.get('t',q.get('start',['0']))[0])
+    if raw.isdigit():
+        start = int(raw)
+    else:
+        m = re.fullmatch(r'(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?',raw)
+        start = sum(int(v or 0)*f for v,f in zip(m.groups(),(3600,60,1))) if m else 0
+    return vid, max(0,start)
+
+media_data=D.get('media',{})
+lecture_data=D.get('lectures',{})
+media_items=[]
+for a in sorted(media_data.get('items',[]),key=lambda a:not a.get('featured')):
+    pdf=optional_asset(a.get('pdf'))
+    url=external_url(a.get('url'))
+    if a.get('publication') and a.get('title') and (url or pdf):
+        media_items.append(dict(a,url=url,pdf=pdf,logo=optional_asset(a.get('logo')),logo_url=external_url(a.get('logo_url'))))
+lecture_items=[]
+for a in sorted(lecture_data.get('items',[]),key=lambda a:not a.get('featured')):
+    parsed=youtube_id_and_start(str(a.get('youtube_url') or ''),a.get('start_time'))
+    if not parsed or not a.get('title'):
+        continue
+    vid,start=parsed
+    lecture_items.append(dict(a,video_id=vid,start=start,thumbnail=optional_asset(a.get('thumbnail')),watch_url=f'https://www.youtube.com/watch?v={vid}'+(f'&t={start}s' if start else '')))
+
+if media_items or lecture_items:
+    fragments=env.get_template('media-sections.html')
+    html=page.read_text(encoding='utf-8')
+    if lecture_items:
+        anchor='<div class="resources">'
+        if html.count(anchor)!=1:
+            raise ValueError('Expected one speaker resources anchor in the core template')
+        html=html.replace(anchor,fragments.render(section='lectures',heading=lecture_data.get('heading','Recorded lectures'),items=lecture_items)+anchor,1)
+    if media_items:
+        anchor='<section class="section updates"'
+        if html.count(anchor)!=1:
+            raise ValueError('Expected one recent updates anchor in the core template')
+        html=html.replace(anchor,fragments.render(section='media',heading=media_data.get('heading','Media coverage'),items=media_items)+anchor,1)
+    html=html.replace('</head>','<link rel="stylesheet" href="assets/media.css"></head>',1)
+    html=html.replace('</body>','<script src="assets/media.js" defer></script></body>',1)
+    page.write_text(html,encoding='utf-8')
+    print(f'Added {len(media_items)} media entries and {len(lecture_items)} recorded lectures')

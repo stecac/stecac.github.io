@@ -1,0 +1,48 @@
+{% if section == 'lectures' %}
+<div class="recorded-lectures" id="recorded-lectures">
+  <h3>{{ heading }}</h3>
+  <div class="lecture-grid">
+    {% for a in items %}
+    <article class="lecture">
+      <div class="lecture-player">
+        <a href="{{ a.watch_url }}" target="_blank" rel="noopener" class="lecture-play" data-video="{{ a.video_id }}" data-start="{{ a.start }}" data-title="{{ a.title }}" aria-label="Play {{ a.title }}">
+          <img src="{% if a.thumbnail %}{{ a.thumbnail }}{% else %}https://i.ytimg.com/vi/{{ a.video_id }}/hqdefault.jpg{% endif %}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <span class="play-symbol" aria-hidden="true">▶</span>
+        </a>
+      </div>
+      <p class="media-meta">{{ a.event }}{% if a.year %} / {{ a.year }}{% endif %}</p>
+      <h4>{{ a.title }}</h4>
+      {% if a.description %}<p class="lecture-description">{{ a.description }}</p>{% endif %}
+      {% if a.location or a.language %}<p class="lecture-details">{{ a.location }}{% if a.location and a.language %} · {% endif %}{{ a.language }}</p>{% endif %}
+      <a class="link" href="{{ a.watch_url }}" target="_blank" rel="noopener">Watch on YouTube</a>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% elif section == 'media' %}
+<section class="section media-coverage" id="media">
+  <div class="wrap">
+    <div class="sectionhead"><h2>{{ heading }}</h2></div>
+    <div class="media-grid" id="media-list">
+      {% for a in items %}
+      <article class="media-entry"{% if loop.index>6 %} data-media-extra{% endif %}>
+        <div class="media-brand">
+          {% if a.logo or a.logo_url %}
+          <img class="media-logo" src="{{ a.logo or a.logo_url }}" alt="{{ a.publication }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <span class="media-wordmark media-logo-fallback">{{ a.publication }}</span>
+          {% else %}<span class="media-wordmark">{{ a.publication }}</span>{% endif %}
+        </div>
+        <p class="media-meta">{{ a.kind or 'Media coverage' }}{% if a.year %} / {{ a.year }}{% endif %}</p>
+        <h3>{{ a.title }}</h3>
+        {% if a.description %}<p class="media-description">{{ a.description }}</p>{% endif %}
+        <div class="media-links">
+          {% if a.pdf %}<a class="link" href="{{ a.pdf }}" target="_blank" rel="noopener">{{ a.pdf_label or 'Read PDF' }}</a>{% endif %}
+          {% if a.url %}<a class="link" href="{{ a.url }}" target="_blank" rel="noopener">{{ a.link_label or 'Read article' }}</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if items|length>6 %}<button class="link media-toggle" type="button" id="media-toggle" aria-expanded="true" aria-controls="media-list" hidden>Show selected media coverage</button>{% endif %}
+  </div>
+</section>
+{% endif %}

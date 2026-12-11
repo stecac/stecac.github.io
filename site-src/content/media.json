@@ -1,0 +1,88 @@
+{
+  "heading": "Media coverage",
+  "items": [
+    {
+      "publication": "La Repubblica",
+      "title": "Physical performance and longevity",
+      "year": "2024",
+      "kind": "Media coverage",
+      "url": "https://www.repubblica.it/salute/2024/06/03/news/prestanza_fisica_longevita_sopravvivenza-423137664/",
+      "featured": true,
+      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/La_Repubblica_Logo.svg"
+    },
+    {
+      "publication": "Medscape / MDedge",
+      "title": "Three keys to longevity in older adults?",
+      "year": "2024",
+      "kind": "Media coverage",
+      "url": "https://www.mdedge.com/content/three-keys-longevity-older-adults",
+      "featured": true,
+      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Medscape_Logo.svg"
+    },
+    {
+      "publication": "Secondo Tempo",
+      "title": "The Zegna Founder’s Scholarship",
+      "year": "",
+      "kind": "Institutional news",
+      "url": "https://secondotempo.cattolicanews.it/news-universita-cattolica-e-fondazione-zegna-insieme-per-il-talento",
+      "featured": true
+    },
+    {
+      "publication": "Medico e Paziente",
+      "title": "Measuring intrinsic capacity in clinical practice",
+      "year": "2025",
+      "kind": "Authored contribution",
+      "url": "https://medicoepaziente.it/2025/invecchiamento-come-valutare-la-capacita-intrinsenca-come/",
+      "featured": true
+    },
+    {
+      "publication": "Policlinico Gemelli",
+      "title": "Mediterranean diet research receives Best Paper Award",
+      "year": "",
+      "kind": "Recognition",
+      "url": "https://www.policlinicogemelli.it/news-eventi/dieta-mediterranea-a-stefano-cacciatore-il-nutrients-best-paper-award/",
+      "featured": true
+    },
+    {
+      "publication": "La Nuova Voce di Aragona",
+      "title": "Talents: Stefano Cacciatore",
+      "year": "2023",
+      "kind": "Personal profile",
+      "url": "https://www.linkedin.com/posts/unoccasione-per-scambiare-idee-e-conoscersi-share-7123756505262080001-KnEq/",
+      "featured": true,
+      "link_label": "View original article"
+    },
+    {
+      "publication": "Happiest Health",
+      "title": "Targeting senescent cells in heart failure",
+      "year": "2025",
+      "kind": "Media coverage",
+      "url": "https://www.happiesthealth.com/articles/future-of-health/why-scientists-are-hunting-zombie-cells-to-prevent-heart-failure",
+      "featured": false
+    },
+    {
+      "publication": "Happiest Health",
+      "title": "Gut health and aging",
+      "year": "",
+      "kind": "Media coverage",
+      "url": "https://www.happiesthealth.com/articles/gut-microbiome/magazine-august-2024-gut-health-in-elderly",
+      "featured": false
+    },
+    {
+      "publication": "Physician’s Weekly",
+      "title": "Anthropometric indicators of diabetes risk",
+      "year": "",
+      "kind": "Media coverage",
+      "url": "https://www.physiciansweekly.com/post/evaluating-wcr-as-a-risk-indicator-for-diabetes-mellitus",
+      "featured": false
+    },
+    {
+      "publication": "Scienmag",
+      "title": "Springer Nature editorial distinction awards",
+      "year": "2026",
+      "kind": "Recognition",
+      "url": "https://scienmag.com/geriatrics-editors-honoured-in-springer-nature-distinction-awards-for-2026/",
+      "featured": false
+    }
+  ]
+}

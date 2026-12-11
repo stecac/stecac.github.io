@@ -1,0 +1,21 @@
+{
+  "heading": "Recorded lectures",
+  "items": [
+    {
+      "title": "Artificial Intelligence in Geriatric Medicine",
+      "event": "SIGG / SIIAM scientific webinar",
+      "language": "Italian",
+      "youtube_url": "https://youtu.be/DM-srodczTQ?t=2857",
+      "start_time": "2857",
+      "featured": true
+    },
+    {
+      "title": "Cardiovascular Health Metrics and Mobility",
+      "event": "Healthy Aging Week · Ferrero Foundation",
+      "year": "2025",
+      "location": "Alba, Italy",
+      "youtube_url": "https://www.youtube.com/watch?v=3D6YKlWfpag",
+      "featured": true
+    }
+  ]
+}
