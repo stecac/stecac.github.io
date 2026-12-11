@@ -2,6 +2,16 @@
   "heading": "Recorded lectures",
   "items": [
     {
+      "title": "Intrinsic Capacity and Recent Falls: Findings from the ilSIRENTE Study",
+      "event": "20th Congress of the European Geriatric Medicine Society (EuGMS)",
+      "year": "2024",
+      "location": "Valencia, Spain",
+      "language": "English",
+      "description": "The presentation explores the association between intrinsic capacity and recent falls in community-dwelling adults aged 80 years and older, using data from the Italian ilSIRENTE study.",
+      "youtube_url": "https://youtu.be/Twi2iXgr03M",
+      "featured": true
+    },
+    {
       "title": "Artificial Intelligence in Geriatric Medicine",
       "event": "SIGG / SIIAM scientific webinar",
       "year": "2025",
