@@ -1,21 +1,21 @@
 {
   "heading": "Research",
-  "intro": "My work connects the measurement of functional aging with its clinical and biological determinants.",
+  "intro": "My work connects the measurement of intrinsic capacity and functional ability with their biological determinants and clinical applications.",
   "areas": [
     {
-      "title": "Healthy aging and functional ability",
-      "question": "How can we measure intrinsic capacity, characterize its trajectories and identify opportunities to prevent functional decline and disability?",
-      "keywords": "Intrinsic capacity, frailty, disability"
+      "title": "Intrinsic Capacity",
+      "question": "How can we measure and monitor physical and mental capacities, predict functional decline and evaluate interventions to promote healthy longevity?",
+      "keywords": "Functional trajectories, healthspan, clinical endpoints"
     },
     {
       "title": "Muscle health and physical function",
-      "question": "What determines age-related changes in muscle strength and physical performance, and how can these trajectories be modified?",
+      "question": "What biological and lifestyle factors shape muscle health, and how can we preserve physical function as we age?",
       "keywords": "Sarcopenia, muscle strength, mobility"
     },
     {
       "title": "Translational geroscience",
-      "question": "How do the biological processes underlying aging shape functional trajectories, and how can molecular signatures inform strategies to preserve function?",
-      "keywords": "Biological aging, biomarkers, aging mechanisms"
+      "question": "How do the biological mechanisms of aging shape functional trajectories, and how can these insights inform interventions for healthy aging?",
+      "keywords": "Biological aging, inflammation, redox biology"
     }
   ]
 }
