@@ -349,3 +349,98 @@ content:
   - name: search_console_verification
     label: Google Search Console verification (optional)
     type: string
+    
+- name: lectures
+  label: Recorded lectures
+  type: file
+  path: site-src/content/lectures.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: items
+    label: Lectures
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Lecture title
+      type: string
+    - name: event
+      label: Event
+      type: string
+    - name: year
+      label: Year
+      type: string
+    - name: location
+      label: Location
+      type: string
+    - name: language
+      label: Language
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: youtube_url
+      label: YouTube URL
+      type: string
+    - name: start_time
+      label: Start time in seconds
+      type: string
+    - name: thumbnail
+      label: Custom thumbnail
+      type: image
+    - name: featured
+      label: Featured
+      type: boolean
+
+- name: media
+  label: Media coverage
+  type: file
+  path: site-src/content/media.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: items
+    label: Articles
+    type: object
+    list: true
+    fields:
+    - name: publication
+      label: Publication
+      type: string
+    - name: title
+      label: Article title
+      type: string
+    - name: year
+      label: Year
+      type: string
+    - name: kind
+      label: Content type
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: logo
+      label: Upload logo
+      type: image
+    - name: logo_url
+      label: External logo URL
+      type: string
+    - name: url
+      label: Article URL
+      type: string
+    - name: link_label
+      label: Article link label
+      type: string
+    - name: pdf
+      label: PDF document
+      type: file
+    - name: pdf_label
+      label: PDF link label
+      type: string
+    - name: featured
+      label: Featured
+      type: boolean
+
