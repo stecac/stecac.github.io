@@ -22,19 +22,19 @@
   ],
   "papers": [
     {
-      "title": "Intrinsic Capacity and Mortality in Octogenarians",
+      "title": "Intrinsic Capacity and Mortality: A Network Analysis",
       "journal": "GeroScience",
       "year": "2026",
       "type": "Original research",
-      "description": "Network analysis identifies locomotion as a central component of intrinsic capacity, linking sensory function, cognition and survival in advanced age.",
+      "description": "Mobility emerges as a key link between sensory function and cognition.",
       "url": "https://doi.org/10.1007/s11357-026-02370-0"
     },
     {
       "title": "Physical Performance and Long-Term Survival",
-      "journal": "Journal of the American Geriatric Society",
+      "journal": "Journal of the American Geriatrics Society",
       "year": "2024",
       "type": "Original research",
-      "description": "Longitudinal evidence linking physical performance to survival in adults aged 80 years and older.",
+      "description": "Physical performance provides prognostic information on long-term survival in adults aged 80 and older.",
       "url": "https://doi.org/10.1111/jgs.18941"
     },
     {
@@ -42,7 +42,7 @@
       "journal": "Experimental Gerontology",
       "year": "2026",
       "type": "Original research",
-      "description": "Distinct intrinsic capacity-frailty phenotypes exhibit a gradient of systemic inflammation, with locomotion and vitality showing the strongest associations.",
+      "description": "Distinct intrinsic capacity-frailty phenotypes exhibit a gradient of systemic inflammation.",
       "url": "https://doi.org/10.1016/j.exger.2026.113026"
     }
   ]
