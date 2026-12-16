@@ -46,14 +46,14 @@
       "featured": true
     },
     {
-  "publication": "La Nuova Voce di Aragona",
-  "title": "Talents: Stefano Cacciatore",
-  "year": "2023",
-  "kind": "Personal profile",
-  "logo": "/assets/Newsboy Megaphone Aragona Wordmark.png",
-  "url": "https://stefanocacciatore.org/media/aragona-2023/",
-  "link_label": "Read article",
-  "featured": true
+      "publication": "La Nuova Voce di Aragona",
+      "title": "Talents: Stefano Cacciatore",
+      "year": "2023",
+      "kind": "Personal profile",
+      "logo": "/assets/Newsboy Megaphone Aragona Wordmark.png",
+      "url": "https://stefanocacciatore.org/media/aragona-2023/",
+      "link_label": "Read article",
+      "featured": true
     },
     {
       "publication": "Happiest Health",
@@ -80,15 +80,6 @@
       "kind": "Media coverage",
       "logo_url": "https://cdn.physiciansweekly.com/wp-content/uploads/2025/02/PW-generic-logo-COPY.png",
       "url": "https://www.physiciansweekly.com/post/evaluating-wcr-as-a-risk-indicator-for-diabetes-mellitus",
-      "featured": false
-    },
-    {
-      "publication": "Scienmag",
-      "title": "Springer Nature editorial distinction awards",
-      "year": "2026",
-      "kind": "Recognition",
-      "logo_url": "https://scienmag.com/wp-content/uploads/2025/04/scienmag_logo_2025_v9_v3.png",
-      "url": "https://scienmag.com/geriatrics-editors-honoured-in-springer-nature-distinction-awards-for-2026/",
       "featured": false
     }
   ]
