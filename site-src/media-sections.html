@@ -25,7 +25,7 @@
     <div class="sectionhead"><h2>{{ heading }}</h2></div>
     <div class="media-grid" id="media-list">
       {% for a in items %}
-      <article class="media-entry"{% if loop.index>6 %} data-media-extra{% endif %}>
+      <article class="media-entry"{% if loop.index>3 %} data-media-extra{% endif %}>
         <div class="media-brand">
           {% if a.logo or a.logo_url %}
           <img class="media-logo" src="{{ a.logo or a.logo_url }}" alt="{{ a.publication }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
@@ -42,7 +42,7 @@
       </article>
       {% endfor %}
     </div>
-    {% if items|length>6 %}<button class="link media-toggle" type="button" id="media-toggle" aria-expanded="true" aria-controls="media-list" hidden>Show selected media coverage</button>{% endif %}
+    {% if items|length>3 %}<button class="link media-toggle" type="button" id="media-toggle" aria-expanded="true" aria-controls="media-list" hidden>Show selected media coverage</button>{% endif %}
   </div>
 </section>
 {% endif %}

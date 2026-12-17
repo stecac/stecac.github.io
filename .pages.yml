@@ -80,9 +80,6 @@ content:
   - name: heading
     label: Heading
     type: string
-  - name: latest_heading
-    label: Latest heading
-    type: string
   - name: bibliography_label
     label: Bibliography label
     type: string
@@ -160,7 +157,7 @@ content:
       type: string
     list: true
 - name: speaking
-  label: On stage
+  label: Speaking
   type: file
   path: site-src/content/speaking.json
   fields:

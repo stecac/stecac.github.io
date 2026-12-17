@@ -249,3 +249,6 @@ html{scroll-padding-top:16px}.institutional-profile{display:inline-block;margin-
 .collab .contact-actions a svg{flex:none;width:18px;height:18px}
 .site[data-layout=editorial] .section.collab{padding-block:clamp(36px,4.5vw,65px)}
 @media(max-width:760px){.collab .contact-actions{margin-top:18px;margin-bottom:28px;gap:8px}.collab .contact-actions a{padding:9px 12px}}
+
+/* Full bibliography under selected publications */
+.site[data-layout=editorial] #publications .bib{margin-top:30px}

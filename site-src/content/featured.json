@@ -1,6 +1,5 @@
 {
   "heading": "Selected publications",
-  "latest_heading": "Latest publications",
   "bibliography_label": "Full bibliography",
   "profiles": [
     {
@@ -26,7 +25,7 @@
       "journal": "GeroScience",
       "year": "2026",
       "type": "Original research",
-      "description": "Mobility emerges as a key link between sensory function and cognition.",
+      "description": "Locomotion was the only intrinsic capacity domain independently associated with 4- and 7-year mortality in octogenarians.",
       "url": "https://doi.org/10.1007/s11357-026-02370-0"
     },
     {

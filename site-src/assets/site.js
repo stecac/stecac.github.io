@@ -13,10 +13,10 @@ function refreshNews(){
    let label=el.querySelector('.featured-label');
    if(featured.includes(el)&&!label){label=document.createElement('span');label.className='featured-label';label.textContent='Featured';el.querySelector('time').append(label);}
    else if(!featured.includes(el)&&label) label.remove();
-   el.hidden=!expandedNews&&i>=5;
+   el.hidden=!expandedNews&&i>=3;
    newsList.append(el);
  });
- newsToggle.hidden=items.length<=5;
+ newsToggle.hidden=items.length<=3;
  newsToggle.textContent=expandedNews?'Show recent updates':'View all updates';
  newsToggle.setAttribute('aria-expanded',String(expandedNews));
  updateScrollButtons(newsList);
