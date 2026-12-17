@@ -1,10 +1,10 @@
 {
-  "heading": "Recent updates",
+  "heading": "News & updates",
   "items": [
     {
       "title": "Research presented at GSA 2026",
       "date": "2026-11-18",
-      "description": "Two oral presentations at the Gerontological Society of America Annual Scientific Meeting explored intrinsic capacity and mortality, and the association between cysteine-cystine redox balance and functional decline.",
+      "description": "Two oral presentations at the Gerontological Society of America Annual Scientific Meeting explored intrinsic capacity and mortality, and the association between cysteine-cystine redox balance and functional decline. Also chaired a late-breaking session.",
       "featured": true,
       "url": "https://aging.ufl.edu/2026/11/18/8-scholars-represent-uf-as-presenters-at-gsa-2026/"
     },
@@ -16,11 +16,23 @@
       "url": "https://www.tandfonline.com/doi/full/10.1080/14728222.2026.2761684"
     },
     {
+      "title": "Invited seminar at UF CTSI",
+      "date": "2026-10-23",
+      "description": "From modifiable risk factors to intrinsic capacity: measuring what matters in healthy aging.",
+      "featured": false
+    },
+    {
       "title": "Institute on Aging Travel Award",
       "date": "2026-09-01",
       "description": "Awarded a University of Florida Institute on Aging travel grant to present original research at the 2026 Gerontological Society of America Annual Scientific Meeting.",
       "featured": false,
       "url": "https://aging.ufl.edu/2026/09/01/ioa-awards-five-2026-gsa-travel-awards/"
+    },
+    {
+      "title": "Invited lecture at the Florida Geriatrics Society Symposium",
+      "date": "2026-06-13",
+      "description": "Frailty and intrinsic capacity: from theory to practice.",
+      "featured": false
     },
     {
       "title": "Recognition for editorial contributions",
@@ -30,6 +42,13 @@
       "url": "https://aging.ufl.edu/2026/05/28/springer-nature-recognizes-stefano-cacciatore-for-editorial-contributions/"
     },
     {
+      "title": "Editorial in Age and Ageing",
+      "date": "2026-05-18",
+      "description": "Intrinsic capacity will not replace frailty and should not try.",
+      "featured": false,
+      "url": "https://doi.org/10.1093/ageing/afag137"
+    },
+    {
       "title": "Padua Days on Muscle and Mobility Medicine",
       "date": "2026-03-18",
       "description": "Presented research on the interplay between sensory function, mobility and cognition within the intrinsic capacity framework, alongside colleagues from the University of Florida Institute on Aging.",
@@ -37,10 +56,86 @@
       "url": "https://aging.ufl.edu/2026/03/18/representing-the-ioa-at-2026-padua-days-on-muscle-and-mobility-medicine/"
     },
     {
+      "title": "Ermenegildo Zegna Founder’s Scholarship",
+      "date": "2026-01-20",
+      "description": "Supporting a research fellowship at the University of Florida Institute on Aging.",
+      "featured": false,
+      "url": "https://secondotempo.cattolicanews.it/news-universita-cattolica-e-fondazione-zegna-insieme-per-il-talento"
+    },
+    {
       "title": "Joining the University of Florida",
       "date": "2026-01-05",
       "featured": false,
       "url": "https://aging.ufl.edu/2026/01/05/welcoming-dr-stefano-cacciatore-to-the-institute-on-aging/"
+    },
+    {
+      "title": "SCWD Conference in Rome",
+      "date": "2025-12-12",
+      "description": "Presented research on cardiovascular health and walking difficulty, supported by a travel award.",
+      "featured": false
+    },
+    {
+      "title": "Ferrero Foundation Best Abstract Award",
+      "date": "2025-11-14",
+      "description": "Awarded at Healthy Aging Week in Alba for research on cardiovascular health and walking difficulty.",
+      "featured": false
+    },
+    {
+      "title": "Residency in Geriatric Medicine completed",
+      "date": "2025-10-31",
+      "description": "Completed with honors at Università Cattolica del Sacro Cuore in Rome.",
+      "featured": false
+    },
+    {
+      "title": "Chapter in Frailty Syndrome",
+      "date": "2025-10-20",
+      "description": "Co-authored a chapter on nutrition and frailty in the CRC Press volume Frailty Syndrome: Basic and Clinical Aspects.",
+      "featured": false,
+      "url": "https://www.routledge.com/Frailty-Syndrome-Basic-and-Clinical-Aspects/Gomez-Cabrera-Vina-Rodriguez-Manas/p/book/9781032503882"
+    },
+    {
+      "title": "Pierugo Carbonin Award",
+      "date": "2025-10-03",
+      "description": "Recognized as Best Young Researcher by the Center for Aging and Longevity Medicine at Università Cattolica.",
+      "featured": false
+    },
+    {
+      "title": "Nutrients Best Paper Award",
+      "date": "2025-07-16",
+      "description": "Recognized for research on Mediterranean diet adherence and probable sarcopenia in older adults.",
+      "featured": false,
+      "url": "https://www.policlinicogemelli.it/en/news-events/dieta-mediterranea-a-stefano-cacciatore-il-nutrients-best-paper-award/"
+    },
+    {
+      "title": "Invited lecture at the first Young SIGG Congress",
+      "date": "2025-05-27",
+      "description": "Physical exercise and healthy aging, from guidelines to public health, in Naples.",
+      "featured": false
+    },
+    {
+      "title": "Invited seminar in Switzerland",
+      "date": "2025-01-28",
+      "description": "Physical activity prescription for the prevention and treatment of sarcopenia, at Klinik Barmelweid.",
+      "featured": false
+    },
+    {
+      "title": "EuGMS Congress in Valencia",
+      "date": "2024-09-19",
+      "description": "Presented research on intrinsic capacity and recent falls in adults aged 80 and older.",
+      "featured": false
+    },
+    {
+      "title": "Research featured in La Repubblica",
+      "date": "2024-06-03",
+      "description": "Coverage of findings on physical performance and longevity.",
+      "featured": false,
+      "url": "https://www.repubblica.it/salute/2024/06/03/news/prestanza_fisica_longevita_sopravvivenza-423137664/"
+    },
+    {
+      "title": "Poster at the EuGMS Congress in Helsinki",
+      "date": "2023-09-22",
+      "description": "Mediterranean diet adherence and probable sarcopenia in community-dwelling older adults.",
+      "featured": false
     }
   ]
 }

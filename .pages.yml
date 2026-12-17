@@ -220,7 +220,7 @@ content:
     label: Cv label
     type: string
 - name: news
-  label: Recent updates
+  label: News & updates
   type: file
   path: site-src/content/news.json
   fields:

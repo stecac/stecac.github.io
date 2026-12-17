@@ -252,3 +252,5 @@ html{scroll-padding-top:16px}.institutional-profile{display:inline-block;margin-
 
 /* Full bibliography under selected publications */
 .site[data-layout=editorial] #publications .bib{margin-top:30px}
+
+.site #updates:has(#news-toggle[aria-expanded="false"]) .news-list{max-height:none}
