@@ -348,7 +348,7 @@ content:
     type: string
     
 - name: lectures
-  label: Recorded lectures
+  label: Talks and interviews
   type: file
   path: site-src/content/lectures.json
   fields:
