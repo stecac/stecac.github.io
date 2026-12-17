@@ -66,7 +66,8 @@
       "title": "Joining the University of Florida",
       "date": "2026-01-05",
       "featured": false,
-      "url": "https://aging.ufl.edu/2026/01/05/welcoming-dr-stefano-cacciatore-to-the-institute-on-aging/"
+      "url": "https://aging.ufl.edu/2026/01/05/welcoming-dr-stefano-cacciatore-to-the-institute-on-aging/",
+      "description": "Joined the Institute on Aging as a Visiting Research Fellow in the Department of Physiology and Aging."
     },
     {
       "title": "SCWD Conference in Rome",
@@ -110,12 +111,6 @@
       "title": "Invited lecture at the first Young SIGG Congress",
       "date": "2025-05-27",
       "description": "Physical exercise and healthy aging, from guidelines to public health, in Naples.",
-      "featured": false
-    },
-    {
-      "title": "Invited seminar in Switzerland",
-      "date": "2025-01-28",
-      "description": "Physical activity prescription for the prevention and treatment of sarcopenia, at Klinik Barmelweid.",
       "featured": false
     },
     {
