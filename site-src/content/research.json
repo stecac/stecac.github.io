@@ -1,20 +1,20 @@
 {
   "heading": "Research",
-  "intro": "Three complementary questions guide my research.",
+  "intro": "",
   "areas": [
     {
-      "title": "Intrinsic Capacity",
-      "question": "Which changes in intrinsic capacity matter for health and independence, and how can we measure them reliably?",
-      "keywords": "Functional trajectories, healthspan, clinical endpoints"
+      "title": "Intrinsic capacity",
+      "question": "How can we measure intrinsic capacity, predict functional decline and evaluate interventions?",
+      "keywords": "Measurement, functional trajectories, clinical endpoints"
     },
     {
       "title": "Mobility and muscle health",
-      "question": "What biological and lifestyle factors shape muscle health, and how can we preserve physical function and mobility as we age?",
+      "question": "What factors shape muscle health and mobility throughout later life?",
       "keywords": "Sarcopenia, muscle strength, physical performance"
     },
     {
       "title": "Translational geroscience",
-      "question": "How do the biological mechanisms of aging shape functional trajectories, and how can these insights inform interventions for healthy aging?",
+      "question": "How do the biological processes of aging relate to changes in physical and mental capacities?",
       "keywords": "Biological aging, inflammation, redox biology"
     }
   ]
