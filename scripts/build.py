@@ -181,3 +181,10 @@ shutil.copytree(
     OUT / 'media' / 'aragona-2023',
     dirs_exist_ok=True
 )
+
+# News page: 2027 Life Travel Award
+shutil.copytree(
+    SRC / 'archive' / 'life-travel-award-2027',
+    OUT / 'news' / 'life-travel-award-2027',
+    dirs_exist_ok=True
+)
