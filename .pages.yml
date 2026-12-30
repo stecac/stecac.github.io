@@ -212,6 +212,14 @@ content:
     - name: photo_alt
       label: Photo alt
       type: string
+    - name: photo_crop
+      label: Part of the photo to keep in the gallery (default Center)
+      type: select
+      options:
+        values:
+        - Center
+        - Top
+        - Bottom
     - name: url
       label: Event link (optional)
       type: string
