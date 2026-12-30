@@ -1,7 +1,7 @@
 from pathlib import Path
 from datetime import date
 from urllib.parse import urlparse, urljoin
-import json, shutil, re
+import json, shutil, re, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 from PIL import Image, ImageOps
@@ -26,17 +26,15 @@ def month(d):
 def scroll_buttons(id,noun):
     return Markup(f'<div class="scroll-controls"><button aria-label="Previous {noun}" data-direction="-1" data-scroll-target="{id}" type="button">↑</button><button aria-label="Next {noun}" data-direction="1" data-scroll-target="{id}" type="button">↓</button></div>')
 OWNER='Stefano Cacciatore'
-def short_authors(names):
-    # Short lists in full; longer ones as first three authors, the site owner, et al.
-    names=list(dict.fromkeys(n.replace('\u2010','-') for n in names or [] if n))
-    if len(names)<=6: parts,tail=names,''
-    else:
-        i=names.index(OWNER) if OWNER in names else -1
-        parts=names[:3]; tail=', et al.'
-        if i>=3:
-            tail=(', ' if i==3 else ' … ')+OWNER+('' if i==len(names)-1 else ', et al.')
-    html=Markup(', ').join(parts)+Markup.escape(tail)
-    return Markup(str(html).replace(OWNER,f'<strong>{OWNER}</strong>'))
+def author_key(name):
+    # Same person listed twice with different hyphens or accents counts once.
+    plain=unicodedata.normalize('NFKD',name); plain=''.join(c for c in plain if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9]+',' ',re.sub(r"['\u2019]",'',plain.lower())).strip() or name
+def all_authors(names):
+    unique={}
+    for n in names or []:
+        if n: unique.setdefault(author_key(n),n.replace('\u2010','-'))
+    return Markup(', ').join(Markup('<strong>{}</strong>').format(n) if author_key(n)==author_key(OWNER) else n for n in unique.values())
 feed=load(SRC/'publications-cache.json'); excluded={str(x).lower().strip() for x in featured.get('exclude_ids',[]) if x}; works=[];seen=set()
 for p in sorted(feed.get('works',[]),key=lambda x:x.get('date',''),reverse=True):
     ids={str(p.get(k,'')).lower() for k in ('id','url','doi')}; ids|={x.removeprefix('https://openalex.org/').removeprefix('https://doi.org/') for x in ids}; ids.discard('')
@@ -68,7 +66,7 @@ for a in ordered_news:
     if a.get('thumbnail'):a['thumbnail_display']=thumbnail(a['thumbnail'])
 # Validate actual stored URLs, then generate server-readable HTML and JSON-LD.
 env=Environment(loader=FileSystemLoader(SRC),autoescape=select_autoescape(['html']))
-env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons,short_authors=short_authors)
+env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons,all_authors=all_authors)
 html=env.get_template('template.html').render(**D,structured=structured,feed=feed,works=works,latest=works[:5],ordered_news=ordered_news,events=events,photos=photos,portrait_url='assets/portrait.webp')
 (OUT/'index.html').write_text(html,encoding='utf-8');(OUT/'.nojekyll').touch();(OUT/'CNAME').write_text(urlparse(settings['site_url']).hostname+'\n');(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+urljoin(settings['site_url'],'sitemap.xml')+'\n');(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+settings['site_url']+'</loc></url></urlset>')
 print(f'Built {OUT}: {len(works)} bibliography records, {len(news)} news, {len(events)} engagements, {len(photos)} photos')

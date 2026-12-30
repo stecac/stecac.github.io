@@ -37,5 +37,5 @@ document.querySelectorAll('[data-scroll-target]').forEach(btn=>btn.addEventListe
 newsToggle.addEventListener('click',()=>{expandedNews=!expandedNews;refreshNews();if(!expandedNews)newsList.scrollTop=0;});
 refreshNews();updateScrollButtons(document.getElementById('event-list'));
 
-const search=document.getElementById('bibliography-search'); if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('#bibliography-list li').forEach(li=>{li.hidden=!(li.textContent+' '+(li.dataset.authors||'')).toLowerCase().includes(q);if(!li.hidden)n++});document.getElementById('bib-count').textContent=n+' results';});
+const search=document.getElementById('bibliography-search'); if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('#bibliography-list li').forEach(li=>{li.hidden=!li.textContent.toLowerCase().includes(q);if(!li.hidden)n++});document.getElementById('bib-count').textContent=n+' results';});
 const dialog=document.getElementById('photo-dialog');document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{dialog.querySelector('img').src=b.dataset.photo;dialog.querySelector('img').alt=b.dataset.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());
