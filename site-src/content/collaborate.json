@@ -1,17 +1,17 @@
 {
   "heading": "Collaborate",
-  "intro": "I welcome inquiries from researchers, clinicians and scientific organizations. A full CV is available on request.",
+  "intro": "I welcome inquiries from researchers, clinicians, and scientific organizations. A full CV is available on request.",
   "email": "s.cacciatore@ufl.edu",
   "email_label": "Contact me",
   "linkedin": "https://www.linkedin.com/in/stecac/",
   "topics": [
     {
       "title": "Academic collaboration",
-      "description": "Collaborative research using longitudinal cohorts and clinical trial data, with a focus on intrinsic capacity, physical function and mobility."
+      "description": "Collaborative research using longitudinal cohorts and clinical trial data, with a focus on intrinsic capacity, physical function, and mobility."
     },
     {
       "title": "Speaking",
-      "description": "Invited lectures, scientific meetings and academic seminars in geriatrics and aging research."
+      "description": "Invited lectures, scientific meetings, and academic seminars in geriatrics and aging research."
     }
   ]
 }
