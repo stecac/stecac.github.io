@@ -131,6 +131,17 @@ content:
     label: Exclude OpenAlex work IDs / DOI
     type: string
     list: true
+  - name: author_roles
+    label: Author role corrections (by DOI)
+    type: object
+    fields:
+    - name: doi
+      label: DOI
+      type: string
+    - name: role
+      label: Role (e.g. Co-first author; None hides the label)
+      type: string
+    list: true
 - name: recognition
   label: Recognition
   type: file

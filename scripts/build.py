@@ -35,6 +35,18 @@ def all_authors(names):
     for n in names or []:
         if n: unique.setdefault(author_key(n),n.replace('\u2010','-'))
     return Markup(', ').join(Markup('<strong>{}</strong>').format(n) if author_key(n)==author_key(OWNER) else n for n in unique.values())
+def doi_key(v):
+    v=str(v or '').strip().lower()
+    return re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',v)
+# Roles set in the CMS (e.g. shared first authorship) override the author order.
+role_overrides={doi_key(a.get('doi')):str(a.get('role') or '').strip() for a in featured.get('author_roles') or [] if a.get('doi')}
+def author_role(p):
+    k=doi_key(p.get('doi') or p.get('url'))
+    if k in role_overrides: return '' if role_overrides[k].lower()=='none' else role_overrides[k]
+    names=list(dict.fromkeys(author_key(n) for n in p.get('authors') or [] if n)); me=author_key(OWNER)
+    if me not in names: return ''
+    if len(names)==1: return 'Sole author'
+    return 'First author' if names[0]==me else 'Last author' if names[-1]==me else ''
 feed=load(SRC/'publications-cache.json'); excluded={str(x).lower().strip() for x in featured.get('exclude_ids',[]) if x}; works=[];seen=set()
 for p in sorted(feed.get('works',[]),key=lambda x:x.get('date',''),reverse=True):
     ids={str(p.get(k,'')).lower() for k in ('id','url','doi')}; ids|={x.removeprefix('https://openalex.org/').removeprefix('https://doi.org/') for x in ids}; ids.discard('')
@@ -66,7 +78,7 @@ for a in ordered_news:
     if a.get('thumbnail'):a['thumbnail_display']=thumbnail(a['thumbnail'])
 # Validate actual stored URLs, then generate server-readable HTML and JSON-LD.
 env=Environment(loader=FileSystemLoader(SRC),autoescape=select_autoescape(['html']))
-env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons,all_authors=all_authors)
+env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons,all_authors=all_authors,author_role=author_role)
 html=env.get_template('template.html').render(**D,structured=structured,feed=feed,works=works,latest=works[:5],ordered_news=ordered_news,events=events,photos=photos,portrait_url='assets/portrait.webp')
 (OUT/'index.html').write_text(html,encoding='utf-8');(OUT/'.nojekyll').touch();(OUT/'CNAME').write_text(urlparse(settings['site_url']).hostname+'\n');(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+urljoin(settings['site_url'],'sitemap.xml')+'\n');(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+settings['site_url']+'</loc></url></urlset>')
 print(f'Built {OUT}: {len(works)} bibliography records, {len(news)} news, {len(events)} engagements, {len(photos)} photos')

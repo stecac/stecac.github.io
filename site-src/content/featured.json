@@ -44,5 +44,15 @@
       "description": "Distinct intrinsic capacity-frailty phenotypes exhibit a gradient of systemic inflammation.",
       "url": "https://doi.org/10.1016/j.exger.2026.113026"
     }
+  ],
+  "author_roles": [
+    {
+      "doi": "10.1007/s11883-026-01455-7",
+      "role": "Co-first author"
+    },
+    {
+      "doi": "10.1007/s40256-025-00739-8",
+      "role": "Co-first author"
+    }
   ]
 }
