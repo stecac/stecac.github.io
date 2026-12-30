@@ -25,6 +25,18 @@ def month(d):
     except ValueError:return str(d)
 def scroll_buttons(id,noun):
     return Markup(f'<div class="scroll-controls"><button aria-label="Previous {noun}" data-direction="-1" data-scroll-target="{id}" type="button">↑</button><button aria-label="Next {noun}" data-direction="1" data-scroll-target="{id}" type="button">↓</button></div>')
+OWNER='Stefano Cacciatore'
+def short_authors(names):
+    # Short lists in full; longer ones as first three authors, the site owner, et al.
+    names=list(dict.fromkeys(n.replace('\u2010','-') for n in names or [] if n))
+    if len(names)<=6: parts,tail=names,''
+    else:
+        i=names.index(OWNER) if OWNER in names else -1
+        parts=names[:3]; tail=', et al.'
+        if i>=3:
+            tail=(', ' if i==3 else ' … ')+OWNER+('' if i==len(names)-1 else ', et al.')
+    html=Markup(', ').join(parts)+Markup.escape(tail)
+    return Markup(str(html).replace(OWNER,f'<strong>{OWNER}</strong>'))
 feed=load(SRC/'publications-cache.json'); excluded={str(x).lower().strip() for x in featured.get('exclude_ids',[]) if x}; works=[];seen=set()
 for p in sorted(feed.get('works',[]),key=lambda x:x.get('date',''),reverse=True):
     ids={str(p.get(k,'')).lower() for k in ('id','url','doi')}; ids|={x.removeprefix('https://openalex.org/').removeprefix('https://doi.org/') for x in ids}; ids.discard('')
@@ -39,6 +51,13 @@ profiles=[a['url'] for a in featured['profiles'] if safe_url(a['url'])!='#']+[v 
 structured={'@context':'https://schema.org','@type':'ProfilePage','url':settings['site_url'],'mainEntity':{'@type':'Person','@id':settings['site_url']+'#person','name':settings['brand'],'url':settings['site_url'],'image':absolute(hero['portrait']),'jobTitle':settings['job_title'],'worksFor':{'@type':'Organization','name':settings['institution']},'knowsAbout':settings['keywords'],'sameAs':list(dict.fromkeys(profiles))}}
 if OUT.exists():shutil.rmtree(OUT)
 OUT.mkdir();shutil.copytree(SRC/'assets',OUT/'assets')
+# Published copies never carry camera metadata (GPS included), whatever is uploaded in the CMS.
+for f in (OUT/'assets').rglob('*'):
+    if f.suffix.lower() not in ('.jpg','.jpeg'): continue
+    im=Image.open(f)
+    if not im.getexif() and max(im.size)<=2400: continue
+    icc=im.info.get('icc_profile'); im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((2400,2400)); im.info.clear()
+    im.save(f,'JPEG',quality=90,optimize=True,**({'icc_profile':icc} if icc else {}))
 # Derive the display portrait from whichever image the CMS selects. Download remains unmodified.
 im=ImageOps.exif_transpose(Image.open(SRC/asset(hero['portrait']))).convert('RGB');im.thumbnail((1200,1800));im.save(OUT/'assets/portrait.webp','WEBP',quality=88)
 # Resize gallery/news copies for the site, keeping originals in CMS.
@@ -49,7 +68,7 @@ for a in ordered_news:
     if a.get('thumbnail'):a['thumbnail_display']=thumbnail(a['thumbnail'])
 # Validate actual stored URLs, then generate server-readable HTML and JSON-LD.
 env=Environment(loader=FileSystemLoader(SRC),autoescape=select_autoescape(['html']))
-env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons)
+env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons,short_authors=short_authors)
 html=env.get_template('template.html').render(**D,structured=structured,feed=feed,works=works,latest=works[:5],ordered_news=ordered_news,events=events,photos=photos,portrait_url='assets/portrait.webp')
 (OUT/'index.html').write_text(html,encoding='utf-8');(OUT/'.nojekyll').touch();(OUT/'CNAME').write_text(urlparse(settings['site_url']).hostname+'\n');(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+urljoin(settings['site_url'],'sitemap.xml')+'\n');(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+settings['site_url']+'</loc></url></urlset>')
 print(f'Built {OUT}: {len(works)} bibliography records, {len(news)} news, {len(events)} engagements, {len(photos)} photos')
@@ -69,6 +88,17 @@ redirects = {
     "news/gsa-abstract-selection-2026": "#speaking",
     "news/padua-days-2026": "#speaking",
     "news/florida-geriatrics-society-2026": "#speaking",
+    "news/welcome-to-institute-on-aging": "#updates",
+    "news/ioa-gsa-travel-awards-2026": "#updates",
+    "news/bmc-geriatrics-impact-factor-2026": "#updates",
+    "news/editorial-contribution-award-2026": "#updates",
+    "news/measuring-intrinsic-capacity-primary-care": "#updates",
+    "news/nutrients-best-paper-award": "#updates",
+    "news/frailty-syndrome-book": "#updates",
+    "longevity-brief": "#updates",
+    "longevity-brief/from-biological-aging-to-everyday-independence": "#updates",
+    "longevity-brief/how-should-we-measure-aging": "#updates",
+    "longevity-brief/the-long-game-of-prevention": "#updates",
 }
 
 # Add an anchor to the recognition section
@@ -96,6 +126,17 @@ for old_path, anchor in redirects.items():
         f'</p></body></html>',
         encoding="utf-8"
     )
+
+# Any other missing address: old news and Longevity Brief links open the news section, the rest the home page.
+home = settings["site_url"]
+(OUT / "404.html").write_text(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+    '<title>Page moved</title><script>location.replace('
+    + json.dumps(home)
+    + '+(/^\\/(news|longevity-brief)(\\/|$)/.test(location.pathname)?"#updates":""))</script></head>'
+    f'<body><p>This page has moved. <a href="{escape(home, quote=True)}">Continue to the website</a>.</p></body></html>',
+    encoding="utf-8"
+)
 
 print(f"Generated {len(redirects)} legacy redirects")
 
