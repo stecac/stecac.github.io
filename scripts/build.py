@@ -57,6 +57,17 @@ for p in sorted(feed.get('works',[]),key=lambda x:x.get('date',''),reverse=True)
 news=sorted(D['news']['items'],key=lambda a:a['date'],reverse=True);pins=[a for a in news if a.get('featured')][:3];ordered_news=[dict(a,pinned=True) for a in pins]+[dict(a,pinned=False) for a in news if a not in pins]
 events=sorted(D['speaking']['events'],key=lambda a:a['date'],reverse=True)
 photos=[a for a in events if a.get('photo')]
+# One gallery entry per photo. An engagement without its own photo joins the entry of the same event, or gets a plain one.
+engagements=[]
+for a in events:
+    if a.get('photo'): engagements.append(dict(a,roles=[a['role']] if a.get('role') else []))
+for a in events:
+    if a.get('photo'): continue
+    same=next((e for e in engagements if e.get('photo') and e['event']==a['event'] and str(e['date'])[:7]==str(a['date'])[:7]),None)
+    if same:
+        if a.get('role'): same['roles'].append(a['role'])
+    else: engagements.append(dict(a,roles=[a['role']] if a.get('role') else []))
+engagements.sort(key=lambda a:a['date'],reverse=True)
 profiles=[a['url'] for a in featured['profiles'] if safe_url(a['url'])!='#']+[v for v in [hero.get('institutional_url'),D['collaborate'].get('linkedin'),D['collaborate'].get('github')] if v and safe_url(v)!='#']
 structured={'@context':'https://schema.org','@type':'ProfilePage','url':settings['site_url'],'mainEntity':{'@type':'Person','@id':settings['site_url']+'#person','name':settings['brand'],'url':settings['site_url'],'image':absolute(hero['portrait']),'jobTitle':settings['job_title'],'worksFor':{'@type':'Organization','name':settings['institution']},'knowsAbout':settings['keywords'],'sameAs':list(dict.fromkeys(profiles))}}
 if OUT.exists():shutil.rmtree(OUT)
@@ -71,15 +82,18 @@ for f in (OUT/'assets').rglob('*'):
 # Derive the display portrait from whichever image the CMS selects. Download remains unmodified.
 im=ImageOps.exif_transpose(Image.open(SRC/asset(hero['portrait']))).convert('RGB');im.thumbnail((1200,1800));im.save(OUT/'assets/portrait.webp','WEBP',quality=88)
 # Resize gallery/news copies for the site, keeping originals in CMS.
-def thumbnail(p):
-    path=asset(p); f=SRC/path; out='assets/optimized/'+Path(path).stem+'-'+__import__('hashlib').sha256(path.encode()).hexdigest()[:10]+'.webp'; dest=OUT/out;dest.parent.mkdir(exist_ok=True);im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');im.thumbnail((1400,1400));im.save(dest,'WEBP',quality=83);return out
-for a in photos:a['photo_original']=a['photo'];a['photo_display']=thumbnail(a['photo'])
+def thumbnail(p,size=1400,quality=83):
+    path=asset(p); f=SRC/path; out='assets/optimized/'+Path(path).stem+'-'+__import__('hashlib').sha256(path.encode()).hexdigest()[:10]+('' if size==1400 else f'-{size}')+'.webp'; dest=OUT/out;dest.parent.mkdir(exist_ok=True);im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');im.thumbnail((size,size));im.save(dest,'WEBP',quality=quality);return out
+for a in engagements:
+    if a.get('photo'):a['photo_display']=thumbnail(a['photo']);a['photo_small']=thumbnail(a['photo'],320,78)
+band=None
+if D['about'].get('photo'):band={'large':thumbnail(D['about']['photo'],2400,80),'small':thumbnail(D['about']['photo'])}
 for a in ordered_news:
     if a.get('thumbnail'):a['thumbnail_display']=thumbnail(a['thumbnail'])
 # Validate actual stored URLs, then generate server-readable HTML and JSON-LD.
 env=Environment(loader=FileSystemLoader(SRC),autoescape=select_autoescape(['html']))
 env.globals.update(asset=asset,absolute=absolute,safe_url=safe_url,month=month,scroll_buttons=scroll_buttons,all_authors=all_authors,author_role=author_role)
-html=env.get_template('template.html').render(**D,structured=structured,feed=feed,works=works,latest=works[:5],ordered_news=ordered_news,events=events,photos=photos,portrait_url='assets/portrait.webp')
+html=env.get_template('template.html').render(**D,structured=structured,feed=feed,works=works,latest=works[:5],ordered_news=ordered_news,engagements=engagements,band=band,portrait_url='assets/portrait.webp')
 (OUT/'index.html').write_text(html,encoding='utf-8');(OUT/'.nojekyll').touch();(OUT/'CNAME').write_text(urlparse(settings['site_url']).hostname+'\n');(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+urljoin(settings['site_url'],'sitemap.xml')+'\n');(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+settings['site_url']+'</loc></url></urlset>')
 print(f'Built {OUT}: {len(works)} bibliography records, {len(news)} news, {len(events)} engagements, {len(photos)} photos')
 

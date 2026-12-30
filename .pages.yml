@@ -47,6 +47,15 @@ content:
     label: Paragraphs
     type: text
     list: true
+  - name: photo
+    label: Large photo below the text (optional)
+    type: image
+  - name: photo_alt
+    label: Large photo description
+    type: string
+  - name: photo_caption
+    label: Large photo caption
+    type: string
 - name: research
   label: Research
   type: file

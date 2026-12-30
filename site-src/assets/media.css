@@ -240,7 +240,7 @@
 .recorded-lectures .lecture-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: clamp(260px, 32%, 370px);
+    grid-auto-columns: calc((100% - 48px) / 3);
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
